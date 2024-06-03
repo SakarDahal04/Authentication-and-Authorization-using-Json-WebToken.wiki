@@ -81,8 +81,10 @@ const token = generateToken(payload);
 ..
 }
 ```
+
 On the basis of the payload that we provided and the Secret key we create a token. 
 We can also provide the expiry time of the token from the point it was created in terms of seconds.
+
 -------------------------------------------------------------------------------------------------------
 
 How exactly the token generated and verified
