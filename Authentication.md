@@ -1,48 +1,51 @@
-Authentication
+## Proper Implementation of Authentication using JSON web token
+### The code in this section is inside jwt.js file
+
+When we try to access the protected route then we have to pass through the middleware. Then only we would be able to access the endpoint.
+```Javascript
+router.get("/homepage", jwtAuthMiddleware, (req, res) => {
+....
+}
+```
+Here to access the /homepage endpoint the code must first pass through the jwtAuthMiddleware middleware. If everything inside that middleware is passed, then we will get access to the content of the endpoint.
+
+While accessing the code of the middleware jwtAuthMiddleware, the required thing that we need is value of the token that we are accessing from the cookies. We can temporarily store the token in the database. But we are using the concept of cookie in here.
 
 ```Javascript
-
-const jwt = require('jsonwebtoken');
-require('dotenv').config()
-
-const jwtAuthMiddleware = (req, res, next) => {
-    const authorization = `Bearer ${req.cookies.token}`;
-    console.log(authorization)
-
-    // If token not found
-    if (!authorization || !authorization.startsWith('Bearer ')) {
-        return res.status(401).json({ error: "Invalid token passed from jwtAuth" });
-    }
-
-    // It found the token
-    console.log("err0")
-    const token = authorization.split(' ')[1];
-    console.log(token)
-    console.log("err1")
-    if (!token) {
-        return res.status(401).json({ err: "User not authorized" });
-    }
-    console.log("err2")
-    try {
-        console.log("err3")
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        console.log("err4")
-        req.user = decoded;
-        console.log(decoded)
-        console.log(req)
-        console.log("err5")
-        next();
-    }
-    catch (err) {
-        console.log(err);
-        res.status(500).send("Invalid Token Passed hello");
-    }
-}
-
-const generateToken = (userData) => {
-    return jwt.sign({userData}, process.env.JWT_SECRET, { expiresIn: 30000 });
-}
-
-module.exports = { jwtAuthMiddleware, generateToken };
-
+const authorization = `Bearer ${req.cookies.token}`;
 ```
+Here we will be using the Bearer token. The bearer token will have the format as
+Bearer Token_value
+
+Above code will ensure the format that we need.
+```Javascript
+if (!authorization || !authorization.startsWith('Bearer ')) {
+   return res.status(401).json({ error: "Invalid token passed from jwtAuth" });
+}
+```
+Here in case the token is not passed or the format of the token is not as the bearer token, we would deny the token and pass the error message.
+
+```Javascript
+const token = authorization.split(' ')[1];
+```
+We split the token by the ' ' i.e space. This will return the list of two elements. We take the second element of the list which will be the value of the token.
+
+```Javascript
+if (!token) {
+   return res.status(401).json({ err: "User not authorized" });
+}
+```
+If the token is not passed, the ser will not get the authorization.
+
+```Javascript
+const decoded = jwt.verify(token, process.env.JWT_SECRET);
+```
+Now, we need to verify if the token passed is valid or not. 
+For that we need to decode the token where the parameter passed are token and the Secret Key which we use while generating the token.
+
+```Javascript
+req.user = decoded;
+```
+This decoded data will then be appended with the request that is sent by the user.
+Here we can use req.Endoded or any keyword we like.
+We are creating a new key inside of the request and then adding the decoded value of the token in here.
