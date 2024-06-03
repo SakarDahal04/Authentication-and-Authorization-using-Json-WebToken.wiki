@@ -53,7 +53,27 @@ This step will make the user information available in the request object for the
 
 The decoded payload will be the object with the information that we provided to create the token at the first place.
 Then we move to the next middleware or the end route.
-```JSON
+
+---------------------------------------------------------------------------------------------------------
+
+There may be the case we try to access the route but we don't have the token to access the route. 
+Then for that case, we would have to generate a new token for that request. It is because the token expires after certain amount of time.
+```JavaScript
+const generateToken = (userData) => {
+    return jwt.sign({userData}, process.env.JWT_SECRET, { expiresIn: 30000 });
+}
+```
+Here we generate the token with the help of jwt.sign() function. 
+To generate the token we pass the information that is needed for the token to be generated.
+Here we are using id and username as the payload for the generation of the token.
+We are using the generateToken() function in the route:
+```JS
+router.post("/loginToMainPage", async (req, res) => {
+....
+}
+```
+
+```JavaScript
 {
   id: '12345',
   username: 'john_doe',
@@ -62,4 +82,3 @@ Then we move to the next middleware or the end route.
   exp: 1618242622
 }
 ```
-Here we 
