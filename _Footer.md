@@ -4,6 +4,8 @@ The Schema that we created will take two values:
 * username -- must be unique and is required
 * password -- is required
 
+--------------------------------------------------------------------------------------------------
+
 ```Javascript
 userSchema.pre("save", async function(next) {
     const user = this;      // this refers to the documnet being saved
@@ -46,4 +48,22 @@ Then the hashed password is created. It will combine the salt and the password t
 Then the password that is saved in the database will be the hashed password.
 Then we move to the next middleware.
 
+--------------------------------------------------------------------------------------------------
 
+When the user is trying to login to the account, then we would compare the password that is in the database and the password the user passed. For that:
+```JavaScript```
+userSchema.methods.comparePassword = async function(candidatePassword) {
+    try {
+        const isMatch = await bcrypt.compare(candidatePassword, this.password);
+        console.log(isMatch);
+        return isMatch;
+    }
+    catch(err) {
+        cosnole.log(`Err: ${err}`);
+        throw err;
+    }
+}
+```
+
+Here we pass the password that user passed and the instant of the user.
+Here we can find which user the login person is trying to access by the code that will call this function. While calling this function from other file, it will identify the user on the basis of the username and find the document of the user at that particular instant which can then be accessed by this operator. Then 'this' operator will access the hashed password for that instance from the database.
