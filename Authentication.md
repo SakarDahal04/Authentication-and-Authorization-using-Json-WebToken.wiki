@@ -49,3 +49,17 @@ req.user = decoded;
 This decoded data will then be appended with the request that is sent by the user.
 Here we can use req.Endoded or any keyword we like.
 We are creating a new key inside of the request and then adding the decoded value of the token in here.
+This step will make the user information available in the request object for the upcoming middleware and the routes.
+
+The decoded payload will be the object with the information that we provided to create the token at the first place.
+Then we move to the next middleware or the end route.
+```JSON
+{
+  id: '12345',
+  username: 'john_doe',
+  email: 'john.doe@example.com',
+  iat: 1618239022,
+  exp: 1618242622
+}
+```
+Here we 
