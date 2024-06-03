@@ -69,16 +69,41 @@ Here we are using id and username as the payload for the generation of the token
 We are using the generateToken() function in the route:
 ```JS
 router.post("/loginToMainPage", async (req, res) => {
-....
+..
+..
+const payload = {
+    id: user.id,
+    username : user.username,
+}
+console.log("token1Error")
+const token = generateToken(payload);
+..
+..
 }
 ```
+On the basis of the payload that we provided and the Secret key we create a token. 
+We can also provide the expiry time of the token from the point it was created in terms of seconds.
+-------------------------------------------------------------------------------------------------------
+
+How exactly the token generated and verified
 
 ```JavaScript
 {
   id: '12345',
   username: 'john_doe',
-  email: 'john.doe@example.com',
-  iat: 1618239022,
-  exp: 1618242622
 }
 ```
+
+At first while generating the token, we pass the id and username. 
+On the basis of this data, jwt.sign() function will generate the token taking the Secret key and above data as the input. 
+This token then will get stored in the cookie to be accessed later while other protected routes are accessed.
+
+While accessing the protected routes, we use jwt.verify() function which will take the token and the Secret key as an input.
+If the correct token and the Secret key is provided, then the exact information can be accessed back in the variable decoded as
+```JavaScript
+{
+  id: '12345',
+  username: 'john_doe',
+}
+```
+After the verification the endpoint of the protected routes is accessed.
