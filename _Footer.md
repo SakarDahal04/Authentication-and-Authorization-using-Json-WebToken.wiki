@@ -51,7 +51,7 @@ Then we move to the next middleware.
 --------------------------------------------------------------------------------------------------
 
 When the user is trying to login to the account, then we would compare the password that is in the database and the password the user passed. For that:
-```JavaScript```
+```JavaScript
 userSchema.methods.comparePassword = async function(candidatePassword) {
     try {
         const isMatch = await bcrypt.compare(candidatePassword, this.password);
